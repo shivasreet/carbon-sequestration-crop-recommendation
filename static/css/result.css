@@ -1,89 +1,399 @@
-body{
 
-    background:#eef5ee;
-    font-family:Arial, Helvetica, sans-serif;
+/* ======================================
+   1. GENERAL PAGE STYLING
+====================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 16px;
+    background-color: #eef5ee;
+    color: #252d28;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.1px;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+
+/* ======================================
+   2. MAIN PAGE TITLE
+====================================== */
+
+.page-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #198754;
+    margin-bottom: 30px !important;
+}
+
+.page-title i {
+    margin-right: 8px;
+}
+
+
+/* ======================================
+   3. SECTION HEADINGS
+====================================== */
+
+.section-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #198754;
+    margin-bottom: 18px;
+}
+
+
+/* ======================================
+   4. INPUT DETAILS CARDS
+====================================== */
+
+.input-box {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 13px;
+    min-height: 110px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    transition: 0.2s ease;
+}
+
+.input-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.input-box .card-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 10px;
+}
+
+.input-box p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #252525;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0;
+}
+
+.input-box p strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #202820;
+}
+
+
+/* ======================================
+   5. GENERAL CARD STYLING
+====================================== */
+
+.card {
+    border: none;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+    background-color: #198754;
+    padding: 17px 22px;
+    border: none;
+}
+
+.card-header h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0;
+}
+
+.card-header i {
+    margin-right: 7px;
+}
+
+
+/* ======================================
+   6. RECOMMENDED CROPS TABLE
+====================================== */
+
+.crop-section .card-body {
+    padding: 22px;
+}
+
+.crop-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.crop-table thead th {
+    background-color: #d9f0df;
+    color: #202820;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 14px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.crop-table tbody td {
+    font-size: 15px;
+    font-weight: 500;
+    color: #303030;
+    padding: 14px;
+    text-align: center;
+}
+
+.crop-table tbody tr:hover {
+    background-color: #f0f8f2;
+}
+
+
+/* ======================================
+   7. CARBON ANALYSIS CARDS
+====================================== */
+
+.analysis-card {
+    height: 100%;
+}
+
+.analysis-card .card-body {
+    padding: 25px;
+}
+
+.chart-description {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #3f4742;
+    margin-bottom: 15px;
+}
+
+.chart-note {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #454d48;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+
+/* ======================================
+   8. CARBON CAPTURE TIMELINE
+   HEIGHT REMAINS 280px
+====================================== */
+
+.timeline-chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+
+/* ======================================
+   9. CARBON OFFSET DONUT CHART
+   SLIGHTLY LARGER
+====================================== */
+
+.offset-chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 260px;
+    height: 220px;
+    margin: 5px auto 10px;
+}
+
+
+/* ======================================
+   10. CARBON OFFSET DETAILS
+====================================== */
+
+.offset-details {
+    margin-top: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.offset-details h6 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #303830;
+    margin-bottom: 7px;
+}
+
+.offset-details h4 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 5px;
+}
+
+.offset-details h4.text-success {
+    color: #198754 !important;
+}
+
+.offset-details small {
+    font-size: 13px;
+    font-weight: 500;
+    color: #454545;
+}
+
+.additional-capture {
+    font-size: 14px;
+    font-weight: 600;
+    color: #198754;
+    margin-top: 12px;
+}
+
+
+/* ======================================
+   11. CARBON CREDITS,
+       ESTIMATED VALUE AND ECO SCORE
+====================================== */
+
+.result-card {
+    height: 100%;
+}
+
+.result-card .card-body {
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.result-card .card-body h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #198754;
+    margin-bottom: 10px;
+}
+
+.result-card .card-body p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #404840;
+    margin-bottom: 0;
+}
+
+
+/* ======================================
+   12. FOOTER
+====================================== */
+
+.page-footer {
+    text-align: center;
+    padding: 12px 10px 5px;
+    margin-top: 10px;
+}
+
+.page-footer p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #737d76;
+    letter-spacing: 0.2px;
+    margin-bottom: 0;
+}
+
+
+/* ======================================
+   13. TABLET RESPONSIVE
+====================================== */
+
+@media (max-width: 991px) {
+
+    .timeline-chart-container {
+        height: 280px;
+    }
+
+    .offset-chart-container {
+        max-width: 250px;
+        height: 210px;
+    }
 
 }
 
-h1{
 
-    font-weight:bold;
-    color:#198754;
+/* ======================================
+   14. MOBILE RESPONSIVE
+====================================== */
 
-}
+@media (max-width: 576px) {
 
-.card{
+    .page-title {
+        font-size: 23px;
+    }
 
-    border:none;
-    border-radius:15px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    .section-title {
+        font-size: 20px;
+    }
 
-}
+    .card-header h4 {
+        font-size: 16px;
+    }
 
-.card-header{
+    .input-box {
+        min-height: 95px;
+    }
 
-    font-weight:bold;
-    border-radius:15px 15px 0 0 !important;
+    .input-box p,
+    .input-box p strong {
+        font-size: 13px;
+    }
 
-}
+    .crop-table thead th,
+    .crop-table tbody td {
+        font-size: 13px;
+        padding: 10px;
+    }
 
-.card-body p{
+    .chart-description {
+        font-size: 13px;
+    }
 
-    font-size:16px;
+    .chart-note {
+        font-size: 12px;
+    }
 
-}
+    .timeline-chart-container {
+        height: 280px;
+    }
 
-/* Table */
+    .offset-chart-container {
+        max-width: 230px;
+        height: 195px;
+    }
 
-.table{
+    .analysis-card .card-body {
+        padding: 18px;
+    }
 
-    margin-bottom:0;
+    .result-card .card-body h2 {
+        font-size: 26px;
+    }
 
-}
-
-.table th{
-
-    text-align:center;
-    background:#d9f2df;
-
-}
-
-.table td{
-
-    text-align:center;
-    vertical-align:middle;
-
-}
-
-.table tbody tr:hover{
-
-    background:#f2fff5;
-
-}
-
-/* Carbon Summary */
-
-.summary-card{
-
-    border-left:6px solid #198754;
-
-}
-
-.summary-card:hover{
-
-    transform:translateY(-5px);
-    transition:0.3s;
-
-}
-
-.summary-card h2{
-
-    font-weight:bold;
-
-}
-
-footer{
-
-    color:#777;
+    .result-card .card-body p {
+        font-size: 12px;
+    }
 
 }

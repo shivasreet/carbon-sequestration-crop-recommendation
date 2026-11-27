@@ -1,24 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Recommendation Result</title>
+    <title>Carbon Sequestration Results</title>
 
-<!-- Bootstrap -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-<!-- Font Awesome -->
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<!-- Custom CSS -->
-<link rel="stylesheet"
-href="{{ url_for('static', filename='css/result.css') }}">
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/result.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 </head>
 
@@ -26,208 +30,688 @@ href="{{ url_for('static', filename='css/result.css') }}">
 
 <div class="container my-5">
 
-<!-- Title -->
+    <!-- PAGE TITLE -->
 
-<h1 class="text-center mb-4">
+    <h1 class="text-center mb-4 page-title">
+        <i class="fas fa-seedling"></i>
+        Carbon Sequestration Crop Recommendation System
+    </h1>
 
-<i class="fas fa-seedling"></i>
 
-Carbon Sequestration Crop Recommendation System
+    <!-- ======================================
+         INPUT DETAILS
+    ======================================= -->
 
-</h1>
+    <h3 class="section-title mb-3">
+        Input Details
+    </h3>
 
-<!-- Input Details -->
+    <div class="row mb-4">
 
-<div class="card mb-4">
+        <div class="col-lg-4 col-md-4 col-6 mb-3">
+            <div class="card input-box h-100">
+                <div class="card-body">
+                    <p>
+                        <strong>District:</strong> {{ district }}
+                    </p>
+                </div>
+            </div>
+        </div>
 
-<div class="card-header bg-success text-white">
 
-<h4>
-<i class="fas fa-circle-info"></i>
-Input Details
-</h4>
+        <div class="col-lg-4 col-md-4 col-6 mb-3">
+            <div class="card input-box h-100">
+                <div class="card-body">
+                    <p>
+                        <strong>Industry:</strong> {{ industry }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-4 col-6 mb-3">
+            <div class="card input-box h-100">
+                <div class="card-body">
+                    <p>
+                        <strong>CO₂ Emissions:</strong> {{ co2 }} tons/year
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-4 col-6 mb-3">
+            <div class="card input-box h-100">
+                <div class="card-body">
+                    <p>
+                        <strong>Available Land:</strong> {{ land }} Acres
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-4 col-6 mb-3">
+            <div class="card input-box h-100">
+                <div class="card-body">
+                    <p>
+                        <strong>Soil Type:</strong> {{ soil }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-4 col-6 mb-3">
+            <div class="card input-box h-100">
+                <div class="card-body">
+                    <p>
+                        <strong>Water Availability:</strong> {{ water }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         RECOMMENDED CROPS
+    ======================================= -->
+
+    <div class="card mb-4 crop-section">
+
+        <div class="card-header bg-success text-white">
+
+            <h4>
+                <i class="fas fa-leaf"></i>
+                Recommended Crops
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover crop-table">
+
+                    <thead>
+                        <tr>
+                            <th>Crop Name</th>
+                            <th>Carbon Sequestration</th>
+                            <th>Water Requirement</th>
+                            <th>Allocated Area</th>
+                            <th>Carbon Captured</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for crop in crops %}
+
+                        <tr>
+
+                            <td>{{ crop.Crop_Name }}</td>
+
+                            <td>
+                                {{ crop.Carbon_Seq_Avg }} tCO₂/ha/year
+                            </td>
+
+                            <td>
+                                {{ crop.Water_Requirement }}
+                            </td>
+
+                            <td>
+                                {{ crop.Allocated_Area }} Acres
+                            </td>
+
+                            <td>
+                                {{ crop.Carbon_Captured }} tons/year
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No suitable crops were found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         CARBON ANALYSIS
+    ======================================= -->
+
+    <div class="row mb-4">
+
+        <!-- CARBON CAPTURE TIMELINE -->
+
+        <div class="col-lg-6 mb-3">
+
+            <div class="card analysis-card h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4>
+                        <i class="fas fa-chart-line"></i>
+                        Carbon Capture Timeline
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p class="chart-description">
+                        Estimated cumulative carbon capture over time.
+                    </p>
+
+                    <div class="timeline-chart-container">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+
+                    <small class="chart-note">
+                        Estimates assume the current annual capture
+                        rate remains constant.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CARBON OFFSET DASHBOARD -->
+
+        <div class="col-lg-6 mb-3">
+
+            <div class="card analysis-card h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4>
+                        <i class="fas fa-earth-americas"></i>
+                        Carbon Offset Dashboard
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p class="chart-description">
+                        Carbon captured compared with annual emissions.
+                    </p>
+
+                    <div class="offset-chart-container">
+                        <canvas id="offsetChart"></canvas>
+                    </div>
+
+                    <div class="offset-details mt-3">
+
+                        <div class="row text-center">
+
+                            <div class="col-6">
+
+                                <h6>Potential Offset</h6>
+
+                                <h4 class="text-success">
+                                    {{ offset_percentage }}%
+                                </h4>
+
+                            </div>
+
+                            <div class="col-6">
+
+                                <h6>Remaining Emissions</h6>
+
+                                <h4>
+                                    {{ remaining_emissions }}
+                                </h4>
+
+                                <small>tons/year</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {% if additional_capture | default(0) > 0 %}
+
+                    <p class="text-success text-center additional-capture">
+
+                        <strong>Additional Capture:</strong>
+                        {{ additional_capture }} tons/year
+
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         CARBON CREDITS, VALUE AND ECO IMPACT
+    ======================================= -->
+
+    <div class="row mb-4">
+
+        <!-- CARBON CREDITS -->
+
+        <div class="col-lg-4 col-md-4 mb-3">
+
+            <div class="card result-card h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4>
+                        <i class="fas fa-leaf"></i>
+                        Carbon Credits
+                    </h4>
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <h2 class="text-success">
+                        {{ carbon_credits }}
+                    </h2>
+
+                    <p>Potential carbon credits (estimated)</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ESTIMATED VALUE -->
+
+        <div class="col-lg-4 col-md-4 mb-3">
+
+            <div class="card result-card h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4>
+                        <i class="fas fa-indian-rupee-sign"></i>
+                        Estimated Value
+                    </h4>
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <h2 class="text-success">
+                        ₹ {{ credit_value }}
+                    </h2>
+
+                    <p>Illustrative value at ₹850 per credit</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ECO IMPACT SCORE -->
+
+        <div class="col-lg-4 col-md-4 mb-3">
+
+            <div class="card result-card h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4>
+                        <i class="fas fa-tree"></i>
+                        Eco-Impact Score
+                    </h4>
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <h2 class="text-success">
+                        {{ eco_impact_score }}/100
+                    </h2>
+
+                    <p>
+                        Project-defined environmental indicator.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         FOOTER - PROJECT TOPIC
+    ======================================= -->
+
+    <footer class="page-footer">
+
+        <p>
+            Carbon sequestration crop recommendation system using
+            machine learning for Coimbatore and Tiruppur region
+        </p>
+
+    </footer>
 
 </div>
 
-<div class="card-body">
 
-<div class="row">
+<!-- ======================================
+     FLASK DATA FOR JAVASCRIPT
+======================================= -->
 
-<div class="col-md-4 mb-3">
+<div id="chartData"
 
-<strong>District</strong>
+     data-total-captured="{{ total_captured }}"
 
-<p>{{ district }}</p>
+     data-total-emissions="{{ co2 }}"
 
+     data-one-year="{{ carbon_timeline['1_year'] }}"
+
+     data-three-years="{{ carbon_timeline['3_years'] }}"
+
+     data-five-years="{{ carbon_timeline['5_years'] }}"
+
+     data-ten-years="{{ carbon_timeline['10_years'] }}"
+
+     hidden>
 </div>
 
-<div class="col-md-4 mb-3">
 
-<strong>Industry</strong>
+<!-- ======================================
+     CHART CONFIGURATION
+======================================= -->
 
-<p>{{ industry }}</p>
+<script>
 
-</div>
+// ======================================
+// GLOBAL CHART FONT SETTINGS
+// ======================================
 
-<div class="col-md-4 mb-3">
+Chart.defaults.font.family = "Arial, Helvetica, sans-serif";
+Chart.defaults.font.size = 13;
+Chart.defaults.font.weight = "500";
+Chart.defaults.color = "#454545";
 
-<strong>CO₂ Emission</strong>
 
-<p>{{ co2 }} tons/year</p>
+// ======================================
+// GET DATA FROM FLASK
+// ======================================
 
-</div>
+const chartData = document.getElementById("chartData");
 
-<div class="col-md-4 mb-3">
+const totalCaptured =
+    Number(chartData.dataset.totalCaptured) || 0;
 
-<strong>Available Land</strong>
+const totalEmissions =
+    Number(chartData.dataset.totalEmissions) || 0;
 
-<p>{{ land }} Acres</p>
 
-</div>
+// Timeline values
 
-<div class="col-md-4 mb-3">
+const timelineValues = [
 
-<strong>Soil Type</strong>
+    Number(chartData.dataset.oneYear) || 0,
 
-<p>{{ soil }}</p>
+    Number(chartData.dataset.threeYears) || 0,
 
-</div>
+    Number(chartData.dataset.fiveYears) || 0,
 
-<div class="col-md-4 mb-3">
+    Number(chartData.dataset.tenYears) || 0
 
-<strong>Water Availability</strong>
+];
 
-<p>{{ water }}</p>
 
-</div>
+// ======================================
+// CARBON CAPTURE TIMELINE
+// ======================================
 
-</div>
+new Chart(document.getElementById("timelineChart"), {
 
-</div>
+    type: "line",
 
-</div>
+    data: {
 
-<!-- Crop Recommendation -->
+        labels: [
+            "1 Year",
+            "3 Years",
+            "5 Years",
+            "10 Years"
+        ],
 
-<div class="card mb-4">
+        datasets: [{
 
-<div class="card-header bg-success text-white">
+            label: "Cumulative Carbon Capture",
 
-<h4>
+            data: timelineValues,
 
-<i class="fas fa-leaf"></i>
+            borderColor: "#198754",
 
-Recommended Crops
+            backgroundColor: "rgba(25, 135, 84, 0.12)",
 
-</h4>
+            borderWidth: 3,
 
-</div>
+            fill: true,
 
-<div class="card-body">
+            tension: 0.3,
 
-<div class="table-responsive">
+            pointRadius: 5,
 
-<table class="table table-bordered table-hover">
+            pointBackgroundColor: "#198754"
 
-<thead>
+        }]
 
-<tr>
+    },
 
-<th>Crop Name</th>
-<th>Carbon Sequestration</th>
-<th>Water Requirement</th>
-<th>Allocated Area</th>
-<th>Carbon Captured</th>
+    options: {
 
-</tr>
+        responsive: true,
 
-</thead>
+        maintainAspectRatio: false,
 
-<tbody>
+        plugins: {
 
-{% for crop in crops %}
+            legend: {
 
-<tr>
+                display: true,
 
-<td>{{ crop.Crop_Name }}</td>
+                position: "bottom",
 
-<td>{{ crop.Carbon_Seq_Avg }} tCO₂/ha/year</td>
+                labels: {
 
-<td>{{ crop.Water_Requirement }}</td>
+                    font: {
+                        size: 13,
+                        weight: "600"
+                    },
 
-<td>{{ crop.Allocated_Area }} Acres</td>
+                    color: "#303a35",
 
-<td>{{ crop.Carbon_Captured }} tons</td>
+                    padding: 12
 
-</tr>
+                }
 
-{% endfor %}
+            }
 
-</tbody>
+        },
 
-</table>
+        scales: {
 
-</div>
+            x: {
 
-</div>
+                ticks: {
+                    font: {
+                        size: 13,
+                        weight: "500"
+                    }
+                }
 
-</div>
+            },
 
-<!-- Carbon Summary -->
+            y: {
 
-<div class="row">
+                beginAtZero: true,
 
-<div class="col-md-6">
+                title: {
 
-<div class="card text-center summary-card">
+                    display: true,
 
-<div class="card-body">
+                    text: "Carbon Captured (tons)",
 
-<h4 class="text-success">
+                    font: {
+                        size: 13,
+                        weight: "600"
+                    }
 
-🌍 Carbon Credits
+                },
 
-</h4>
+                ticks: {
+                    font: {
+                        size: 12
+                    }
+                }
 
-<h2>
+            }
 
-{{ carbon_credits }}
+        }
 
-</h2>
+    }
 
-</div>
+});
 
-</div>
 
-</div>
+// ======================================
+// CARBON OFFSET DONUT CHART
+// ======================================
 
-<div class="col-md-6">
+const safeEmissions = Math.max(totalEmissions, 0);
 
-<div class="card text-center summary-card">
+const safeCaptured = Math.max(totalCaptured, 0);
 
-<div class="card-body">
+const capturedForChart = Math.min(
+    safeCaptured,
+    safeEmissions
+);
 
-<h4 class="text-warning">
+const remainingForChart = Math.max(
+    safeEmissions - safeCaptured,
+    0
+);
 
-💰 Estimated Value
 
-</h4>
+new Chart(document.getElementById("offsetChart"), {
 
-<h2>
+    type: "doughnut",
 
-₹ {{ credit_value }}
+    data: {
 
-</h2>
+        labels: [
 
-</div>
+            "Carbon Captured",
 
-</div>
+            "Remaining Emissions"
 
-</div>
+        ],
 
-</div>
+        datasets: [{
 
-</div>
+            data: [
+
+                capturedForChart,
+
+                remainingForChart
+
+            ],
+
+            backgroundColor: [
+
+                "#198754",
+
+                "#dfe7e1"
+
+            ],
+
+            borderWidth: 0,
+
+            hoverOffset: 4
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        cutout: "72%",
+
+        plugins: {
+
+            legend: {
+
+                position: "bottom",
+
+                labels: {
+
+                    font: {
+                        size: 12,
+                        weight: "600"
+                    },
+
+                    color: "#303a35",
+
+                    boxWidth: 11,
+
+                    boxHeight: 11,
+
+                    padding: 10
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
 
 </body>
 
